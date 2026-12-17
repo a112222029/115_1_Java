@@ -1,0 +1,117 @@
+@startuml
+' 咖啡廳外帶點餐系統 UML 類別圖 ｜對照 final_project.zip 的 Java 原始碼
+' 保留原始 Java 命名與方法簽章，驗收程式 AcceptanceCheck 不放入主要領域類別圖
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam classFontName "DejaVu Sans"
+skinparam classFontSize 15
+skinparam classBorderColor #8EA3B8
+skinparam classBackgroundColor #FAFCFE
+skinparam ArrowColor #637D97
+skinparam linetype ortho
+skinparam roundcorner 8
+hide circle
+left to right direction
+
+title 咖啡廳外帶點餐系統 | UML Class Diagram (spec v1.0)
+
+abstract class Drink {
+  - name: String
+  + Drink(name: String)
+  + getName(): String
+  + getMediumPrice(): int {abstract}
+  + getLargeExtra(): int {abstract}
+  + calculatePrice(size: String): int
+  + canMake(temperature: String): boolean
+}
+
+class Americano {
+  + Americano()
+  + getMediumPrice(): int
+  + getLargeExtra(): int
+}
+class Latte {
+  + Latte()
+  + getMediumPrice(): int
+  + getLargeExtra(): int
+}
+class SpecialDrink {
+  + SpecialDrink()
+  + getMediumPrice(): int
+  + getLargeExtra(): int
+  + canMake(temperature: String): boolean
+}
+
+interface CustomerPolicy {
+  + getName(): String
+  + getDiscount(): int
+  + getMaxPendingCups(): int
+  + getTypeName(): String
+}
+
+class RegularCustomer {
+  - name: String
+  + RegularCustomer(name: String)
+  + getName(): String
+  + getDiscount(): int
+  + getMaxPendingCups(): int
+  + getTypeName(): String
+}
+class MemberCustomer {
+  - name: String
+  + MemberCustomer(name: String)
+  + getName(): String
+  + getDiscount(): int
+  + getMaxPendingCups(): int
+  + getTypeName(): String
+}
+
+class Order {
+  - number: int
+  - customer: CustomerPolicy
+  - drink: Drink
+  - size: String
+  - temperature: String
+  - price: int
+  - pickedUp: boolean
+  + Order(number: int, customer: CustomerPolicy, drink: Drink, size: String, temperature: String, price: int)
+  + getNumber(): int
+  + getCustomer(): CustomerPolicy
+  + getDrink(): Drink
+  + getSize(): String
+  + getTemperature(): String
+  + getPrice(): int
+  + isPickedUp(): boolean
+  + markPickedUp(): void
+}
+
+class CafeSystem {
+  - orders: ArrayList<Order>
+  - menu: ArrayList<Drink>
+  - nextNumber: int
+  + CafeSystem()
+  + placeOrder(customer: CustomerPolicy, drinkName: String, size: String, temperature: String): String
+  - createDrink(name: String): Drink
+  - countPendingOrders(customer: CustomerPolicy): int
+  + pickupOrder(number: int): String
+  + getOrders(): ArrayList<Order>
+  - isSameCustomer(order: Order, customer: CustomerPolicy): boolean
+  + getPendingOrders(): ArrayList<Order>
+  + getPendingOrders(customer: CustomerPolicy): ArrayList<Order>
+  + printPendingOrders(): void
+  + printPendingOrders(customer: CustomerPolicy): void
+  + buildListText(list: ArrayList<Order>): String
+  - toListText(order: Order): String
+}
+
+Drink <|-- Americano
+Drink <|-- Latte
+Drink <|-- SpecialDrink
+CustomerPolicy <|.. RegularCustomer
+CustomerPolicy <|.. MemberCustomer
+CafeSystem "1" *-- "0..*" Order : orders
+CafeSystem "1" o-- "3" Drink : menu
+Order --> "1" Drink : drink
+Order --> "1" CustomerPolicy : customer
+@enduml
