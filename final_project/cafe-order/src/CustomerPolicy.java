@@ -6,4 +6,7 @@ public interface CustomerPolicy {
     int getDiscount();
 
     int getMaxPendingCups();
+
+    // 身分：一般或會員
+    String getTypeName();
 }

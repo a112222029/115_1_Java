@@ -159,7 +159,7 @@
 
 ![咖啡廳外帶點餐系統 UML 類別圖](diagrams/class_diagram.svg)
 
-類別圖依完成整合的 Java 原始碼繪製，呈現 `Drink` 及飲料子類別的繼承、`CustomerPolicy` 及顧客實作類別的介面關係，以及 `CafeSystem`、`Order`、飲料與顧客之間的資料關聯。`CafeSystem` 的點餐、取餐與未取餐查詢方法使用同一份 `ArrayList<Order>`。類別圖的可編輯 PlantUML 原始檔保存於 `diagrams/class_diagram.puml`；驗收程式 `AcceptanceCheck` 另由 Java 原始碼提供，不列入主要系統類別圖。
+類別圖依完成整合的 Java 原始碼繪製，呈現 `Drink` 及飲料子類別的繼承、`CustomerPolicy` 及顧客實作類別的介面關係，以及 `CafeSystem`、`Order`、飲料與顧客之間的資料關聯。`CafeSystem` 的點餐、取餐與未取餐查詢方法使用同一份 `ArrayList<Order>`。類別圖以 diagrams.net 繪製，並輸出 SVG 圖檔供文件顯示；可編輯的原始檔保存於 `diagrams/class_diagram.drawio`。驗收程式 `AcceptanceCheck` 另由 Java 原始碼提供，不列入主要系統類別圖。
 
 ## 6. 規則邊界檢查
 
@@ -188,7 +188,7 @@
 | `spec.md` | 需求規格 v1.0、8 條規則、3 個使用者故事、9 條正式 AC 與設計說明 |
 | `AI_USAGE.md` | 三位組員的 AI 使用紀錄、採納判斷、實作修正與驗收結果 |
 | `diagrams/class_diagram.svg` | UML 類別圖，供 Markdown 直接呈現 |
-| `diagrams/class_diagram.puml` | PlantUML 原始檔，供檢視及修改類別圖 |
+| `diagrams/class_diagram.drawio` | diagrams.net 可編輯原始檔，供後續檢視與修改類別圖 |
 | `cafe-order/src/` | Java 原始程式與 `AcceptanceCheck.java` |
 
 驗收程式 `AcceptanceCheck.java` 以獨立方法建立各 AC 的前提及預期結果，並執行 R4、R7、R8 和查詢狀態等補充檢查。三個使用者故事整合後，驗收共涵蓋 **9 條正式 AC**，程式共執行 **23 項檢查**，結果為 **23 項 PASS、0 項 FAIL**。檢查次數與正式 AC 條數分別統計，以免將同一 AC 的多次檢查誤算成新增需求。

@@ -21,4 +21,10 @@ public class MemberCustomer implements CustomerPolicy {
     public int getMaxPendingCups() {
         return 5;
     }
+
+    // 身分
+    @Override
+    public String getTypeName() {
+        return "會員";
+    }
 }
